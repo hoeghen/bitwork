@@ -45,7 +45,7 @@ Live apps:
 
 | App | URL | Repo |
 |---|---|---|
-| Gaucho | https://bitwork.dk/host/gaucho/ | [Bitwork-gaucho/Gaucho-frontend](https://github.com/Bitwork-gaucho/Gaucho-frontend) |
+| Gaucho | https://bitwork.dk/host/gaucho/ | [hoeghen/Gaucho-frontend](https://github.com/hoeghen/Gaucho-frontend) |
 
 ### How it is set up
 
@@ -68,7 +68,7 @@ Google Cloud project "bitworkhost"  (Firebase, free plan, billing off)
 | Part | Where | Notes |
 |---|---|---|
 | Domain | Cloudflare, zone `bitwork.dk` | The record for `bitwork.dk` must stay **Proxied** (orange cloud), or the Worker does not run. |
-| Router | Cloudflare Worker `bitwork-host`, route `bitwork.dk/host*` | Maps `/host/<app>/` to the Firebase site `bitworkhost-<app>` by naming rule. It is never edited when apps are added. `/host/<app>` redirects to `/host/<app>/`; unknown names give 404. Source: [`worker.js`](https://github.com/Bitwork-gaucho/Gaucho-frontend/blob/main/.claude/skills/bitwork-host/references/worker.js). |
+| Router | Cloudflare Worker `bitwork-host`, route `bitwork.dk/host*` | Maps `/host/<app>/` to the Firebase site `bitworkhost-<app>` by naming rule. It is never edited when apps are added. `/host/<app>` redirects to `/host/<app>/`; unknown names give 404. Source: [`worker.js`](https://github.com/hoeghen/Gaucho-frontend/blob/main/.claude/skills/bitwork-host/references/worker.js). |
 | Hosting | Google Cloud / Firebase project `bitworkhost` | One Firebase Hosting site per app, named `bitworkhost-<app>`. Billing is off, so it can never cost money. |
 | This homepage | GitHub Pages (this repo) | Untouched: the Worker only handles paths starting with `/host`. |
 
@@ -161,7 +161,7 @@ Deploying needs a Google account with access to the `bitworkhost` project.
 
 - **On your own computer:** run `npx firebase-tools@latest login` once.
 - **In a Claude Code cloud session:** the
-  [`bitwork-host` skill](https://github.com/Bitwork-gaucho/Gaucho-frontend/tree/main/.claude/skills/bitwork-host)
+  [`bitwork-host` skill](https://github.com/hoeghen/Gaucho-frontend/tree/main/.claude/skills/bitwork-host)
   signs in with a Google link and a pasted code, then does steps 1–4. Just
   ask Claude to "host this app on bitwork as `<app>`". Copy the skill folder
   into an app's `.claude/skills/` (or add it as a personal skill) to use it
@@ -198,7 +198,7 @@ If another Firebase command says the API *requires a quota project*, put
 - **The Worker must not be changed per app.** If `bitwork.dk/host/...` breaks
   while `bitworkhost-<app>.web.app` works, check that the Worker
   `bitwork-host` and route `bitwork.dk/host*` still exist in Cloudflare, and
-  restore them from [`worker.js`](https://github.com/Bitwork-gaucho/Gaucho-frontend/blob/main/.claude/skills/bitwork-host/references/worker.js)
+  restore them from [`worker.js`](https://github.com/hoeghen/Gaucho-frontend/blob/main/.claude/skills/bitwork-host/references/worker.js)
   if needed.
 
 ## This homepage
